@@ -8,8 +8,40 @@ import DefaultLayout from '@shared/layouts/DefaultLayout.astro'
  <div class="card">
   <div class="card-body">
     <h3 class="card-title">Gometri</h3>
-    <p>Merhaba, bu benim ilk kartım.</p>
+    <h1>ÜÇGEN</h1> 
+    <p>Üçgen, üç kenarı ve üç açısı olan bir çokgendir. Üçgenin iç açılarının toplamı her zaman 180°'dir.</p>
+    <p>Üçgenler, kenar uzunluklarına ve açı ölçülerine göre farklı türlere ayrılır. İşte bazı yaygın üçgen türleri:</p>
+    <ul>
+      <li>Eşkenar Üçgen: Tüm kenarları eşit uzunluktadır ve tüm açıları 60°'dir.</li>
+      <li>İkizkenar Üçgen: İki kenarı eşit uzunluktadır ve bu kenarların karşısındaki açılar da eşittir.</li>
+      <li>Çeşitkenar Üçgen: Tüm kenarları farklı uzunluktadır ve tüm açıları farklıdır.</li>
+      <li>Dik Üçgen: Bir açısı 90° olan üçgendir. Dik üçgenin dik açısının karşısındaki kenar hipotenüs olarak adlandırılır.</li>
+    </ul>
+      <div id="ucgen-sorular" class="d-flex flex-column gap-3"></div>
+      <div id="soru-1" class="mb-3"></div>
+      <div id="soru-2" class="mb-3"></div>
+      <div id="soru-3" class="mb-3"></div>
   </div>
+</div>
+
+
+<div class="card">
+  <div class="card-body">
+  <h1>DÖRTGEN</h1>
+  <h3>Dörtegnin Özellikleri</h3>
+  <p>Dörtgen, dört kenarı ve dört açısı olan bir çokgendir. Dörtgenin iç açılarının toplamı her zaman 360°'dir.</p>
+  <p>Dörtgenler, kenar uzunluklarına ve açı ölçülerine göre farklı türlere ayrılır. İşte bazı yaygın dörtgen türleri:</p>
+  <ul>
+    <li>Kare: Tüm kenarları eşit uzunluktadır ve tüm açıları 90°'dir.</li>
+    <li>Dikdörtgen: Karşılıklı kenarları eşit uzunluktadır ve tüm açıları 90°'dir.</li>
+    <li>Paralelkenar: Karşılıklı kenarları paralel ve eşit uzunluktadır. Karşılıklı açıları eşittir.</li>
+    <li>Yamuk: Sadece bir çift karşılıklı kenarı paraleldir. Karşılıklı açıları eşit değildir.</li>
+  </ul>
+  <div id="dortgen-sorular" class="d-flex flex-column gap-3"></div>
+  <div id="soru-4" class="mb-3"></div>
+  <div id="soru-5" class="mb-3"></div>
+  <div id="soru-6" class="mb-3"></div>
+</div>
 </div>
 </DefaultLayout>
 <script>
@@ -23,3 +55,92 @@ import DefaultLayout from '@shared/layouts/DefaultLayout.astro'
     });
   });
 </script>
+<script>
+
+
+
+
+  
+const sorular = [
+  // @ts-nocheck
+  {
+    soru: "Bir üçgenin iç açılarının toplamı kaç derecedir?",
+    secenekler: ["90°", "180°", "360°"],
+    doğruCevap: "180°",
+    cevap: "180°"
+  },
+  {
+    soru: "Eşkenar üçgenin tüm açıları kaç derecedir?",
+    secenekler: ["60°", "90°", "120°"],
+    doğruCevap: "60°",
+    cevap: "60°"
+  },
+  {
+    soru: "Dik üçgende hipotenüs nedir?",
+    secenekler: ["Dik açının karşısındaki en uzun kenar", "Dik açının karşısındaki en kısa kenar", "Dik açının karşısındaki orta kenar"],
+    doğruCevap: "Dik açının karşısındaki en uzun kenar",
+    cevap: "Dik açının karşısındaki en uzun kenar."
+  },
+  {
+    soru: "Dörtgenin iç açılarının toplamı kaç derecedir?",
+    secenekler: ["90°", "180°", "360°"],
+    doğruCevap: "360°",
+    cevap: "360°"
+  },
+  {
+    soru: "Kare dörtgenin tüm açıları kaç derecedir?",
+    secenekler: ["90°", "180°", "360°"],
+    doğruCevap: "90°",
+    cevap: "90°"
+  },
+  {
+    soru: "Paralelkenarın karşılıklı açıları eşit midir?",
+    secenekler: ["Evet", "Hayır"],
+    doğruCevap: "Evet",
+    cevap: "Evet",
+  }
+];
+//@ts-nocheck
+sorular.forEach((soru, index) => {
+  let hedef = document.getElementById(`soru-${index + 1}`);
+  const kart = document.createElement("div");
+  kart.className = "d-flex flex-column gap-3 ";
+  const metin = document.createElement("p");
+  metin.textContent = `${index + 1}. ${soru.soru}`;
+  if (!hedef) {
+  console.error(`soru-${index + 1} elementi bulunamadı!`);
+  return;
+}
+  kart.appendChild(metin);
+  const secenekler = document.createElement("div");
+  secenekler.className = "d-flex flex-column gap-3";
+  soru.secenekler.forEach((secenek, secim) => {
+   const dugme = document.createElement("button");
+   dugme.type = "button";
+   dugme.textContent = secenek;
+   dugme.className = "btn btn-outline-primary";
+   dugme.onclick = () => {
+      secenekler.querySelectorAll("button").forEach((buton, i) => {
+        buton.className = i === soru.secenekler.indexOf(soru.doğruCevap) ? "btn btn-success" : "btn btn-outline-primary";
+      });
+      if(secim !== soru.secenekler.indexOf(soru.doğruCevap)) dugme.className = "btn btn-danger";
+    };
+    secenekler.appendChild(dugme);
+    
+  });
+  kart.appendChild(secenekler);
+  const cozumDugmesi = document.createElement("button");
+  cozumDugmesi.type = "button";
+  cozumDugmesi.className = "btn btn-secondary mt-2";
+  cozumDugmesi.textContent = "Çözümü Göster";
+  const cozum = document.createElement("p");
+  cozum.style.display = "none";
+  cozumDugmesi.onclick = () => {
+    cozum.textContent = soru.cevap;
+    cozum.style.display = "block";
+  };
+  kart.append(cozumDugmesi, cozum);
+  hedef.appendChild(kart);
+});
+</script>
+
