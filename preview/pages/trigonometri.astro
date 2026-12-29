@@ -6,10 +6,26 @@ import DefaultLayout from '@shared/layouts/DefaultLayout.astro'
 
  <div class="card">
   <div class="card-body">
-    <h3 class="card-title">Bölünebilirlik</h3>
-    <p>Merhaba, bu benim ilk kartım.</p>
+    <h1 class="card-title">Trigonometri</h1>
+    <h2>TRİGONOMETRİ TERİMLERİ</h2>
+    <p>Trigonometri, üçgenlerin açıları ve kenarları arasındaki ilişkileri inceleyen matematik dalıdır. Trigonometri terimleri, bu ilişkileri ifade etmek için kullanılan kavramlardır. İşte bazı temel trigonometri terimleri:</p>
+    <ul>
+      <li>$\sin x$
+: Bir açının sinüsünü ifade eder. Bir dik üçgende, karşı kenarın hipotenüse oranıdır.</li>
+      <li>$\cos x$: Bir açının kosinüsünü ifade eder. Bir dik üçgende, komşu kenarın hipotenüse oranıdır.</li>
+      <li>$\tan x$: Bir açının tanjantını ifade eder. Bir dik üçgende, karşı kenarın komşu kenara oranıdır.</li>
+      <li>$\csc x$: Bir açının kosekansını ifade eder. Bir dik üçgende, hipotenüsün karşı kenara oranıdır.</li>
+      <li>$\sec x$: Bir açının sekantını ifade eder. Bir dik üçgende, hipotenüsün komşu kenara oranıdır.</li>
+      <li>$\cot x$: Bir açının kotanjantını ifade eder. Bir dik üçgende, komşu kenarın karşı kenara oranıdır.</li>
+    </ul>
+    <p>Bu terimler, trigonometri problemlerini çözmek ve üçgenlerin özelliklerini anlamak için kullanılır. Trigonometri, mühendislik, fizik, astronom
   </div>
+  <div id="trigonometrik-sorular" class="d-flex flex-column gap-3"></div>
+  <div id="soru-1" class="mb-3"></div>
+  <div id="soru-2" class="mb-3"></div>
+  <div id="soru-3" class="mb-3"></div>
 </div>
+
 </DefaultLayout>
 <script>
   // @ts-nocheck
@@ -21,4 +37,75 @@ import DefaultLayout from '@shared/layouts/DefaultLayout.astro'
       ]
     });
   });
+</script>
+<script>
+  const sorular = [
+    {
+      // @ts-nocheck
+      soru: "Bir üçgenin iç açılarının toplamı kaç derecedir?",
+      secenekler: ["90°", "180°", "360°"],
+      doğruCevap: "180°",
+      cevap: "180°"
+    },
+    {
+      // @ts-nocheck
+      soru: "Eşkenar üçgenin tüm açıları kaç derecedir?",
+      secenekler: ["60°", "90°", "120°"],
+      doğruCevap: "60°",
+      cevap: "60°"
+    },
+    {
+      // @ts-nocheck
+      soru: "Sinüs, kosinüs ve tanjantın birbirleriyle ilişkisi nedir?",
+      secenekler: ["$\sin x = \frac{1}{\csc x}$", "$\cos x = \frac{1}{\sec x}$", "$\tan x = \frac{1}{\cot x}$"],
+      doğruCevap: "$\sin x = \frac{1}{\csc x}$",
+      cevap: "$\sin x = \frac{1}{\csc x}$"
+    },
+    
+  ]
+    //ts-nocheck
+
+  sorular.forEach((soru, index) => {
+    let hedef = document.getElementById(`soru-${index + 1}`);
+  const kart = document.createElement("div");
+  kart.className = "d-flex flex-column gap-3 ";
+  const metin = document.createElement("p");
+  metin.textContent = `${index + 1}. ${soru.soru}`;
+  if (!hedef) {
+  console.error(`soru-${index + 1} elementi bulunamadı!`);
+  return;
+}
+  kart.appendChild(metin);
+  const secenekler = document.createElement("div");
+  secenekler.className = "d-flex flex-column gap-3";
+  soru.secenekler.forEach((secenek, secim) => {
+   const dugme = document.createElement("button");
+   dugme.type = "button";
+   dugme.textContent = secenek;
+   dugme.className = "btn btn-outline-primary";
+   dugme.onclick = () => {
+      secenekler.querySelectorAll("button").forEach((buton, i) => {
+        buton.className = i === soru.secenekler.indexOf(soru.doğruCevap) ? "btn btn-success" : "btn btn-outline-primary";
+      });
+      if(secim !== soru.secenekler.indexOf(soru.doğruCevap)) dugme.className = "btn btn-danger";
+    };
+    secenekler.appendChild(dugme);
+    
+  });
+  kart.appendChild(secenekler);
+  const cozumDugmesi = document.createElement("button");
+  cozumDugmesi.type = "button";
+  cozumDugmesi.className = "btn btn-secondary mt-2";
+  cozumDugmesi.textContent = "Çözümü Göster";
+  const cozum = document.createElement("p");
+  cozum.style.display = "none";
+  cozumDugmesi.onclick = () => {
+    cozum.textContent = soru.cevap;
+    cozum.style.display = "block";
+  };
+  kart.append(cozumDugmesi, cozum);
+  hedef.appendChild(kart);
+})
+
+  
 </script>
